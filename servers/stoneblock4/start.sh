@@ -1,17 +1,17 @@
 #!/usr/bin/env bash
-# ATM10 Server Instance 2 - Startup Script
-# Identical JVM config to instance 1 for horizontal scaling
+# StoneBlock 4 Server Instance - Startup Script
+# 16 GB heap for a void-world modpack (less terrain gen overhead)
 set -euo pipefail
 
 SERVER_DIR="$(cd "$(dirname "$0")" && pwd)"
 cd "$SERVER_DIR"
 
-HEAP_SIZE="20G"
+HEAP_SIZE="16G"
 JAR_FILE="forge-server.jar"
 JAVA_BIN="${JAVA_HOME:-/usr/lib/jvm/temurin-21-jdk}/bin/java"
 
-CONC_GC_THREADS=4
-PARALLEL_GC_THREADS=8
+CONC_GC_THREADS=3
+PARALLEL_GC_THREADS=6
 
 if ! "$JAVA_BIN" -version 2>&1 | grep -q '"21'; then
     echo "ERROR: Java 21 is required."
@@ -52,7 +52,7 @@ JVM_ARGS=(
 )
 
 echo "=========================================="
-echo "  ATM10 Server Instance 2"
+echo "  StoneBlock 4 Server Instance"
 echo "  Heap: ${HEAP_SIZE} | GC: Generational ZGC"
 echo "=========================================="
 

@@ -1,11 +1,11 @@
 # Velocity Proxy Configuration
-# ATM10 Server Network - Hetzner AX102
+# Modded Minecraft Server Network - Hetzner AX102
 
 # The port to bind the proxy to.
 bind = "0.0.0.0:25565"
 
 # The MOTD displayed in the server list.
-motd = "<green><bold>ATM10 Network</bold></green> <gray>|</gray> <yellow>Modded Minecraft</yellow>"
+motd = "<green><bold>Modded MC Network</bold></green> <gray>|</gray> <yellow>ATM10 | StoneBlock 4 | Create</yellow>"
 
 # Maximum number of players across the entire network.
 show-max-players = 100
@@ -38,10 +38,10 @@ bungee-plugin-message-channel = true
 
 # --- Server Definitions ---
 [servers]
-lobby   = "127.0.0.1:25566"
-atm10-1 = "127.0.0.1:25567"
-atm10-2 = "127.0.0.1:25568"
-create-1 = "127.0.0.1:25569"
+lobby       = "127.0.0.1:25566"
+atm10-1     = "127.0.0.1:25567"
+stoneblock4 = "127.0.0.1:25568"
+create-1    = "127.0.0.1:25569"
 
 # Players connect to lobby first.
 try = ["lobby"]
@@ -49,11 +49,10 @@ try = ["lobby"]
 # --- Forced Hosts ---
 # Players using these hostnames go directly to the specified server.
 [forced-hosts]
-"lobby.yournetwork.com"  = ["lobby"]
-"atm10.yournetwork.com"  = ["atm10-1", "atm10-2"]
-"atm10-1.yournetwork.com" = ["atm10-1"]
-"atm10-2.yournetwork.com" = ["atm10-2"]
-"create.yournetwork.com" = ["create-1"]
+"lobby.yournetwork.com"       = ["lobby"]
+"atm10.yournetwork.com"       = ["atm10-1"]
+"stoneblock.yournetwork.com"  = ["stoneblock4"]
+"create.yournetwork.com"      = ["create-1"]
 
 # --- Query ---
 [query]

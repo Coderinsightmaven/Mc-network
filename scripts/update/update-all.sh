@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # =============================================================================
-# ATM10 Network - Full Update Pipeline
+# MC Network - Full Update Pipeline
 # =============================================================================
 # Runs both modpack and custom mod updates in the correct order:
 #   1. Check & update custom mods from Modrinth
@@ -29,7 +29,7 @@ log() {
 }
 
 log "============================================"
-log "  ATM10 Network - Full Update Pipeline"
+log "  MC Network - Full Update Pipeline"
 log "  Mode: ${MODE:-auto-update}"
 log "============================================"
 

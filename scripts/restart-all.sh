@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Graceful Restart Script for ATM10 Network
+# Graceful Restart Script for MC Network
 # Warns players, saves worlds, restarts servers sequentially
 set -euo pipefail
 
@@ -10,7 +10,7 @@ MCRCON="${MCRCON_BIN:-mcrcon}"
 # Server definitions: name -> rcon_port
 declare -A SERVERS=(
     ["atm10-1"]=25575
-    ["atm10-2"]=25576
+    ["stoneblock4"]=25576
     ["create-1"]=25577
     ["lobby"]=25574
 )
@@ -18,7 +18,7 @@ declare -A SERVERS=(
 # systemd service names (adjust to match your setup)
 declare -A SERVICES=(
     ["atm10-1"]="mc-atm10-1"
-    ["atm10-2"]="mc-atm10-2"
+    ["stoneblock4"]="mc-stoneblock4"
     ["create-1"]="mc-create-1"
     ["lobby"]="mc-lobby"
 )
@@ -68,7 +68,7 @@ restart_server() {
 }
 
 # --- Main ---
-echo "=== ATM10 Network Restart ==="
+echo "=== MC Network Restart ==="
 echo "Warning players ${WARN_MINUTES} minutes before restart..."
 
 # Send countdown warnings
@@ -88,7 +88,7 @@ done
 sleep 5
 
 # Restart servers (lobby last, lobby first back)
-for name in "atm10-1" "atm10-2" "create-1" "lobby"; do
+for name in "atm10-1" "stoneblock4" "create-1" "lobby"; do
     restart_server "$name"
 done
 

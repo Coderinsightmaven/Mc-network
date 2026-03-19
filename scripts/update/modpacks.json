@@ -9,12 +9,23 @@
       "server_file_keyword": "Server-Files",
       "installed_file_id": null,
       "installed_version": null,
-      "servers": ["atm10-1", "atm10-2"]
+      "servers": ["atm10-1"]
+    },
+    "stoneblock4": {
+      "curseforge_project_id": 1107992,
+      "curseforge_slug": "stoneblock-4",
+      "name": "StoneBlock 4",
+      "game_version": "1.21.1",
+      "mod_loader": "neoforge",
+      "server_file_keyword": "Server",
+      "installed_file_id": null,
+      "installed_version": null,
+      "servers": ["stoneblock4"]
     },
     "create": {
       "curseforge_project_id": 0,
       "curseforge_slug": "",
-      "name": "Create Modpack",
+      "name": "Create Modpack (TBD)",
       "game_version": "1.21.1",
       "mod_loader": "neoforge",
       "server_file_keyword": "Server",

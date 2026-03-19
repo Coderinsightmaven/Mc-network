@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Differential Backup Script for ATM10 Network
+# Differential Backup Script for MC Network
 # Run via cron: 0 */4 * * * /path/to/backup.sh
 # Keeps 7 days of backups, stores on secondary NVMe
 set -euo pipefail
@@ -14,7 +14,7 @@ LOG_FILE="${BACKUP_ROOT}/backup.log"
 # Discord webhook for notifications (optional)
 DISCORD_WEBHOOK="${DISCORD_BACKUP_WEBHOOK:-}"
 
-SERVERS=("atm10-1" "atm10-2" "create-1" "lobby")
+SERVERS=("atm10-1" "stoneblock4" "create-1" "lobby")
 
 log() {
     echo "[$(date '+%Y-%m-%d %H:%M:%S')] $*" | tee -a "$LOG_FILE"

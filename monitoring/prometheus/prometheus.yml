@@ -35,12 +35,12 @@ scrape_configs:
           server: "atm10-1"
           modpack: "atm10"
 
-  - job_name: "minecraft-atm10-2"
+  - job_name: "minecraft-stoneblock4"
     static_configs:
       - targets: ["localhost:19566"]
         labels:
-          server: "atm10-2"
-          modpack: "atm10"
+          server: "stoneblock4"
+          modpack: "stoneblock4"
 
   - job_name: "minecraft-create-1"
     static_configs:

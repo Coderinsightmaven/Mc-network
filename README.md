@@ -1,15 +1,15 @@
-# ATM10 Server Network
+# Modded Minecraft Server Network
 
-A production-ready multi-instance Minecraft server network for **All The Mods 10** on NeoForge 1.21.x, designed for **50–100+ concurrent players** on a single dedicated machine (Hetzner AX102).
+A production-ready multi-modpack Minecraft server network on NeoForge 1.21.x, designed for **50–100+ concurrent players** on a single dedicated machine (Hetzner AX102).
 
 ## Architecture
 
 ```
 [Velocity Proxy :25565] ─── 1 GB RAM
-    ├── [Paper Lobby :25566]        ─── 2 GB RAM (vanilla clients)
-    ├── [NeoForge ATM10-1 :25567]   ─── 20 GB RAM (ATM10 client)
-    ├── [NeoForge ATM10-2 :25568]   ─── 20 GB RAM (ATM10 client)
-    └── [NeoForge Create-1 :25569]  ─── 12 GB RAM (Create client)
+    ├── [Paper Lobby :25566]           ─── 2 GB RAM  (vanilla clients)
+    ├── [NeoForge ATM10 :25567]        ─── 20 GB RAM (ATM10 client)
+    ├── [NeoForge StoneBlock 4 :25568] ─── 16 GB RAM (StoneBlock 4 client)
+    └── [NeoForge Create :25569]       ─── 12 GB RAM (Create client, TBD)
 
     [MariaDB]  ←── LuckPerms, player data (shared)
     [Prometheus + Grafana]  ←── Monitoring & alerting
@@ -23,8 +23,8 @@ A production-ready multi-instance Minecraft server network for **All The Mods 10
 ├── proxy/velocity/          # Velocity proxy config + startup
 ├── servers/
 │   ├── lobby/               # Paper lobby server
-│   ├── atm10-1/             # ATM10 instance 1 (20 GB heap)
-│   ├── atm10-2/             # ATM10 instance 2 (20 GB heap)
+│   ├── atm10-1/             # ATM10 server (20 GB heap)
+│   ├── stoneblock4/         # StoneBlock 4 server (16 GB heap)
 │   └── create-1/            # Create-focused server (12 GB heap)
 ├── shared/database/         # MariaDB init scripts
 ├── monitoring/              # Prometheus, Grafana, Docker Compose
@@ -66,7 +66,8 @@ Edit passwords in `init.sql` and matching config files **before** running.
 
 - **Velocity**: Download from [papermc.io/downloads/velocity](https://papermc.io/downloads/velocity) → `proxy/velocity/velocity.jar`
 - **Paper**: Download from [papermc.io/downloads/paper](https://papermc.io/downloads/paper) → `servers/lobby/paper-server.jar`
-- **ATM10**: Use the auto-updater (see below) or manually install from CurseForge into `servers/atm10-1/` and `servers/atm10-2/`
+- **ATM10**: Use the auto-updater (see below) or manually install from CurseForge into `servers/atm10-1/`
+- **StoneBlock 4**: Use the auto-updater or manually install from CurseForge into `servers/stoneblock4/`
 - **Additional mods**: Auto-installed by `update-custom-mods.sh`, or see `servers/atm10-1/config/mods-to-install.txt`
 
 ### 4. Configure Secrets
@@ -90,7 +91,7 @@ openssl rand -hex 16 > proxy/velocity/forwarding.secret
 ```bash
 sudo cp scripts/systemd/*.service /etc/systemd/system/
 sudo systemctl daemon-reload
-sudo systemctl enable mc-velocity mc-lobby mc-atm10-1 mc-atm10-2 mc-create-1
+sudo systemctl enable mc-velocity mc-lobby mc-atm10-1 mc-stoneblock4 mc-create-1
 ```
 
 ### 6. Pre-generate Chunks (Before Opening to Players)
@@ -106,7 +107,7 @@ This takes 60–80+ hours but eliminates exploration lag entirely.
 ### 7. Start the Network
 
 ```bash
-sudo systemctl start mc-velocity mc-lobby mc-atm10-1 mc-atm10-2 mc-create-1
+sudo systemctl start mc-velocity mc-lobby mc-atm10-1 mc-stoneblock4 mc-create-1
 ```
 
 ### 8. Set Up Monitoring
@@ -124,7 +125,7 @@ Access Grafana at `http://your-server:3000`. Import dashboard IDs: **20659**, **
 
 ## JVM Tuning
 
-All ATM10 instances use **Generational ZGC** (Java 21) with 20 GB heaps:
+Modded server instances use **Generational ZGC** (Java 21):
 
 - Sub-millisecond GC pauses (vs 500–4200ms with G1GC)
 - `-Xms` and `-Xmx` always matched to avoid resize pauses
@@ -268,7 +269,7 @@ Configured in `monitoring/prometheus/alerts.yml`:
 ## Network Limitations
 
 - Players **cannot** seamlessly switch between servers running different modpacks (registry mismatch)
-- Same-modpack switching (atm10-1 ↔ atm10-2) **does** work transparently via Velocity
+- Each server runs a different modpack, so players have separate inventories per server
 - No FAWE for NeoForge — WorldEdit runs synchronously (admin-only, capped at 25k blocks)
 - No Towny equivalent for NeoForge — land selling requires manual admin transfers or KubeJS scripting
 

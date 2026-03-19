@@ -1,4 +1,4 @@
-# ATM10 Network - Crontab Configuration
+# MC Network - Crontab Configuration
 # Install with: crontab -u mc crontab.example
 
 # Differential backups every 4 hours

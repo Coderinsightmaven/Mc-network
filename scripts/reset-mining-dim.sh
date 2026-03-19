@@ -7,10 +7,9 @@ RCON_HOST="127.0.0.1"
 RCON_PASSWORD="${MC_RCON_PASSWORD:-CHANGE_ME}"
 MCRCON="${MCRCON_BIN:-mcrcon}"
 
-# Servers that have a mining dimension
+# Servers that have a mining dimension (only ATM10 has allthemodium)
 declare -A SERVERS=(
     ["atm10-1"]=25575
-    ["atm10-2"]=25576
 )
 
 rcon() {
