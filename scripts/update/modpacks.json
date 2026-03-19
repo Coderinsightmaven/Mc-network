@@ -1,0 +1,54 @@
+{
+  "modpacks": {
+    "atm10": {
+      "curseforge_project_id": 939820,
+      "curseforge_slug": "all-the-mods-10",
+      "name": "All The Mods 10",
+      "game_version": "1.21.1",
+      "mod_loader": "neoforge",
+      "server_file_keyword": "Server-Files",
+      "installed_file_id": null,
+      "installed_version": null,
+      "servers": ["atm10-1", "atm10-2"]
+    },
+    "create": {
+      "curseforge_project_id": 0,
+      "curseforge_slug": "",
+      "name": "Create Modpack",
+      "game_version": "1.21.1",
+      "mod_loader": "neoforge",
+      "server_file_keyword": "Server",
+      "installed_file_id": null,
+      "installed_version": null,
+      "servers": ["create-1"]
+    }
+  },
+  "custom_mods": {
+    "modrinth_game_version": "1.21.1",
+    "modrinth_loader": "neoforge",
+    "mods": [
+      { "slug": "spark",                    "source": "modrinth" },
+      { "slug": "lithium",                  "source": "modrinth" },
+      { "slug": "c2me-neoforge",            "source": "modrinth" },
+      { "slug": "servercore",               "source": "modrinth" },
+      { "slug": "krypton",                  "source": "modrinth" },
+      { "slug": "alternate-current",        "source": "modrinth" },
+      { "slug": "chunky",                   "source": "modrinth" },
+      { "slug": "noisium",                  "source": "modrinth" },
+      { "slug": "money-sign-shops",         "source": "modrinth" },
+      { "slug": "proxy-compatible-forge",   "source": "modrinth" },
+      { "slug": "luckperms",                "source": "modrinth" },
+      { "slug": "dcintegration",            "source": "modrinth" },
+      { "slug": "worldedit",                "source": "modrinth" },
+      { "slug": "advanced-backups",         "source": "modrinth" },
+      { "slug": "auto-restart",             "source": "modrinth" }
+    ]
+  },
+  "settings": {
+    "backup_before_update": true,
+    "auto_restart_after_update": true,
+    "warn_players_minutes": 5,
+    "check_interval_hours": 6,
+    "dry_run": false
+  }
+}

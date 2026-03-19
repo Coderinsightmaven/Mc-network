@@ -35,7 +35,12 @@ A production-ready multi-instance Minecraft server network for **All The Mods 10
 │   ├── restart-all.sh       # Graceful network restart with warnings
 │   ├── reset-mining-dim.sh  # Weekly mining dimension reset
 │   ├── crontab.example      # Scheduled tasks
-│   └── systemd/             # Service files for all instances
+│   ├── systemd/             # Service files for all instances
+│   └── update/              # Modpack auto-updater
+│       ├── update-all.sh        # Full update pipeline
+│       ├── update-modpack.sh    # CurseForge modpack updater
+│       ├── update-custom-mods.sh # Modrinth custom mods updater
+│       └── modpacks.json        # Version tracking & config
 └── docs/
 ```
 
@@ -61,8 +66,8 @@ Edit passwords in `init.sql` and matching config files **before** running.
 
 - **Velocity**: Download from [papermc.io/downloads/velocity](https://papermc.io/downloads/velocity) → `proxy/velocity/velocity.jar`
 - **Paper**: Download from [papermc.io/downloads/paper](https://papermc.io/downloads/paper) → `servers/lobby/paper-server.jar`
-- **ATM10**: Install the ATM10 server pack from CurseForge into `servers/atm10-1/` and `servers/atm10-2/`
-- **Additional mods**: See `servers/atm10-1/config/mods-to-install.txt` for required performance, economy, and proxy mods
+- **ATM10**: Use the auto-updater (see below) or manually install from CurseForge into `servers/atm10-1/` and `servers/atm10-2/`
+- **Additional mods**: Auto-installed by `update-custom-mods.sh`, or see `servers/atm10-1/config/mods-to-install.txt`
 
 ### 4. Configure Secrets
 
@@ -146,6 +151,77 @@ The lobby uses G1GC with Aikar's flags (appropriate for its 2 GB heap).
 - **FTB Quests** — Currency rewards for quest completion (included)
 - **LuckPerms** — Network-wide permissions via shared MySQL
 
+## Modpack Auto-Update
+
+The network includes an automated update system that checks CurseForge for new ATM10 server files and Modrinth for custom mod updates.
+
+### Setup
+
+1. Get a free CurseForge API key at https://console.curseforge.com
+2. Set it as an environment variable or in your crontab:
+   ```bash
+   export CF_API_KEY=your_key_here
+   ```
+
+### Usage
+
+```bash
+# Check for updates (no changes, just notifications)
+scripts/update/update-all.sh --check
+
+# Auto-update everything (backs up, stops servers, applies, restarts)
+scripts/update/update-all.sh
+
+# Update only the ATM10 modpack
+scripts/update/update-modpack.sh atm10
+
+# Force re-download even if version matches
+scripts/update/update-modpack.sh --force atm10
+
+# Update only custom mods (Spark, Lithium, etc.) from Modrinth
+scripts/update/update-custom-mods.sh
+
+# Update custom mods and copy into server mods/ directories
+scripts/update/update-custom-mods.sh --install
+```
+
+### How It Works
+
+1. **Modpack updates** (`update-modpack.sh`): Queries the CurseForge API for the latest ATM10 server files. When a new version is found, it:
+   - Warns players via RCON (configurable countdown)
+   - Creates a pre-update backup of `mods/`, `config/`, `kubejs/`, `defaultconfigs/`
+   - Stops affected servers gracefully
+   - Extracts new modpack files, preserving world data, `server.properties`, whitelists, and bans
+   - Runs the NeoForge installer if included
+   - Re-installs custom mods (performance, economy, proxy mods)
+   - Restarts servers and waits for them to come online
+   - Rolls back automatically if the update fails
+   - Notifies Discord at each stage
+
+2. **Custom mod updates** (`update-custom-mods.sh`): Queries the Modrinth API for each mod in `modpacks.json`, downloads new versions with SHA-512 verification, and removes old versions.
+
+3. **Version tracking**: `modpacks.json` records installed file IDs and versions. `staging/custom-mods/versions.json` tracks individual mod versions.
+
+### Automatic Scheduling
+
+The crontab checks for updates every 6 hours and notifies Discord. Auto-apply is disabled by default (uncomment in `crontab.example` to enable):
+
+```
+# Check only (every 6 hours)
+0 */6 * * * CF_API_KEY=xxx scripts/update/update-all.sh --check
+
+# Auto-apply (4 AM daily, uncomment to enable)
+# 0 4 * * * CF_API_KEY=xxx scripts/update/update-all.sh
+```
+
+### Important Notes
+
+- Players must update their client modpack to match the server version after a modpack update
+- The updater preserves: world data, `server.properties`, op/whitelist/ban lists, `start.sh`, logs
+- The updater replaces: `mods/`, `config/`, `kubejs/`, `defaultconfigs/`, NeoForge installer/libraries
+- Set `"dry_run": true` in `modpacks.json` settings for testing
+- Discord notifications require `DISCORD_UPDATE_WEBHOOK` environment variable
+
 ## Operational Runbooks
 
 **Scheduled restarts** (every 6–12 hours):
@@ -173,6 +249,8 @@ bash scripts/reset-mining-dim.sh
 Install with `crontab -u mc scripts/crontab.example`:
 
 - **Every 4 hours**: Differential backups
+- **Every 6 hours**: Modpack/mod update check (Discord notification)
+- **Daily 4 AM**: Auto-apply updates (disabled by default)
 - **Daily 6 AM**: Full network restart
 - **Sundays 5 AM**: Mining dimension reset
 

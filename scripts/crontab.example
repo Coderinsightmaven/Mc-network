@@ -10,3 +10,11 @@
 # Weekly Mining Dimension reset (Sundays at 5 AM)
 # Stops server, deletes mining dim, restarts
 0 5 * * 0 /home/mc/Mc-network/scripts/reset-mining-dim.sh >> /var/log/mc-mining-reset.log 2>&1
+
+# --- Modpack Auto-Update ---
+# Check for modpack & mod updates every 6 hours (check only, notifies Discord)
+0 */6 * * * CF_API_KEY=YOUR_CURSEFORGE_API_KEY /home/mc/Mc-network/scripts/update/update-all.sh --check >> /var/log/mc-update-check.log 2>&1
+
+# Auto-apply modpack updates during maintenance window (4 AM daily)
+# Uncomment the line below to enable automatic updates:
+# 0 4 * * * CF_API_KEY=YOUR_CURSEFORGE_API_KEY /home/mc/Mc-network/scripts/update/update-all.sh >> /var/log/mc-update.log 2>&1
