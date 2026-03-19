@@ -1,0 +1,25 @@
+[Unit]
+Description=Paper Lobby Server
+After=network.target
+
+[Service]
+Type=simple
+User=mc
+Group=mc
+WorkingDirectory=/home/mc/Mc-network/servers/lobby
+ExecStart=/home/mc/Mc-network/servers/lobby/start.sh
+ExecStop=/usr/local/bin/mcrcon -H 127.0.0.1 -P 25574 -p CHANGE_ME stop
+Restart=on-failure
+RestartSec=15
+TimeoutStopSec=60
+
+LimitNOFILE=65536
+MemoryMax=4G
+
+ProtectSystem=strict
+ReadWritePaths=/home/mc/Mc-network/servers/lobby
+PrivateTmp=true
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

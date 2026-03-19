@@ -1,0 +1,28 @@
+[Unit]
+Description=ATM10 Server Instance 1
+After=network.target mariadb.service
+Wants=mariadb.service
+
+[Service]
+Type=simple
+User=mc
+Group=mc
+WorkingDirectory=/home/mc/Mc-network/servers/atm10-1
+ExecStart=/home/mc/Mc-network/servers/atm10-1/start.sh
+ExecStop=/usr/local/bin/mcrcon -H 127.0.0.1 -P 25575 -p CHANGE_ME stop
+Restart=on-failure
+RestartSec=30
+TimeoutStopSec=120
+
+# Resource limits
+LimitNOFILE=65536
+MemoryMax=24G
+
+# Security hardening
+ProtectSystem=strict
+ReadWritePaths=/home/mc/Mc-network/servers/atm10-1
+PrivateTmp=true
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

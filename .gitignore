@@ -1,0 +1,32 @@
+# Server JARs (download separately)
+*.jar
+
+# World data
+servers/*/world/
+servers/*/worlds/
+
+# Logs and crash reports
+servers/*/logs/
+servers/*/crash-reports/
+
+# Cache files
+servers/*/.cache/
+servers/*/libraries/
+
+# EULA (auto-generated)
+eula.txt
+
+# Secrets
+forwarding.secret
+*.secret
+
+# Backup data
+/backups/
+
+# Monitoring data volumes
+monitoring/prometheus/data/
+monitoring/grafana/data/
+
+# OS files
+.DS_Store
+Thumbs.db

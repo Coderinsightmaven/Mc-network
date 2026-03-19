@@ -1,0 +1,26 @@
+[Unit]
+Description=Create Server Instance
+After=network.target mariadb.service
+Wants=mariadb.service
+
+[Service]
+Type=simple
+User=mc
+Group=mc
+WorkingDirectory=/home/mc/Mc-network/servers/create-1
+ExecStart=/home/mc/Mc-network/servers/create-1/start.sh
+ExecStop=/usr/local/bin/mcrcon -H 127.0.0.1 -P 25577 -p CHANGE_ME stop
+Restart=on-failure
+RestartSec=30
+TimeoutStopSec=120
+
+LimitNOFILE=65536
+MemoryMax=16G
+
+ProtectSystem=strict
+ReadWritePaths=/home/mc/Mc-network/servers/create-1
+PrivateTmp=true
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

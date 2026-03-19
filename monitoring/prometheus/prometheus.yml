@@ -1,0 +1,57 @@
+# Prometheus Configuration - Minecraft Server Network Monitoring
+# Scrapes metrics from minecraft-prometheus-exporter on each server instance
+
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+# Alerting rules
+rule_files:
+  - "alerts.yml"
+
+# Alertmanager configuration (optional, for Discord/email alerts)
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets:
+            - "localhost:9093"
+
+scrape_configs:
+  # Prometheus self-monitoring
+  - job_name: "prometheus"
+    static_configs:
+      - targets: ["localhost:9090"]
+
+  # Node exporter for system metrics (CPU, RAM, disk, network)
+  - job_name: "node"
+    static_configs:
+      - targets: ["localhost:9100"]
+
+  # Minecraft server instances (minecraft-prometheus-exporter mod)
+  - job_name: "minecraft-atm10-1"
+    static_configs:
+      - targets: ["localhost:19565"]
+        labels:
+          server: "atm10-1"
+          modpack: "atm10"
+
+  - job_name: "minecraft-atm10-2"
+    static_configs:
+      - targets: ["localhost:19566"]
+        labels:
+          server: "atm10-2"
+          modpack: "atm10"
+
+  - job_name: "minecraft-create-1"
+    static_configs:
+      - targets: ["localhost:19567"]
+        labels:
+          server: "create-1"
+          modpack: "create"
+
+  - job_name: "minecraft-lobby"
+    static_configs:
+      - targets: ["localhost:19568"]
+        labels:
+          server: "lobby"
+          modpack: "paper"

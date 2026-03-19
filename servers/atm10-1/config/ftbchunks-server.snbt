@@ -1,0 +1,22 @@
+{
+    // FTB Chunks - Server Configuration
+    // Critical: limit force-loaded chunks to prevent TPS death
+
+    // Max chunks a player can claim
+    max_claimed_chunks: 50
+
+    // Max chunks a player can force-load (keep this LOW)
+    // Each force-loaded chunk runs full tick processing even when owner is offline
+    // Default 25 is far too high for a network; 4 per player is the sweet spot
+    max_force_loaded_chunks: 4
+
+    // Require players to be online for their force-loaded chunks to tick
+    // Set to true for additional TPS protection
+    only_load_when_online: false
+
+    // Disable explosions in claimed chunks
+    disable_explosions_in_claimed_chunks: true
+
+    // Fake players (automation) can interact with claimed chunks
+    fake_players_can_interact_with_claimed_chunks: true
+}

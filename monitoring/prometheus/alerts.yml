@@ -1,0 +1,87 @@
+# Prometheus Alert Rules - Minecraft Server Network
+# Configure Alertmanager to send these to Discord webhooks
+
+groups:
+  - name: minecraft_alerts
+    rules:
+      # TPS drops below 18 (healthy is 20)
+      - alert: LowTPS
+        expr: minecraft_tps < 18
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Low TPS on {{ $labels.server }}"
+          description: "TPS is {{ $value }} (threshold: 18) for 2+ minutes"
+
+      # TPS critically low
+      - alert: CriticalTPS
+        expr: minecraft_tps < 15
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "CRITICAL TPS on {{ $labels.server }}"
+          description: "TPS is {{ $value }} - server is lagging severely"
+
+      # MSPT exceeds 40ms (tick budget is 50ms)
+      - alert: HighMSPT
+        expr: minecraft_mspt > 40
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High MSPT on {{ $labels.server }}"
+          description: "MSPT is {{ $value }}ms (budget: 50ms)"
+
+      # JVM heap usage over 90%
+      - alert: HighHeapUsage
+        expr: (minecraft_jvm_memory_used_bytes / minecraft_jvm_memory_max_bytes) > 0.90
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High heap usage on {{ $labels.server }}"
+          description: "JVM heap is at {{ $value | humanizePercentage }}"
+
+      # Server offline (no scrape for 2 minutes)
+      - alert: ServerDown
+        expr: up{job=~"minecraft-.*"} == 0
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Server {{ $labels.server }} is DOWN"
+          description: "No metrics received for 2+ minutes"
+
+      # Player count approaching server limit
+      - alert: HighPlayerCount
+        expr: minecraft_players_online > 25
+        for: 5m
+        labels:
+          severity: info
+        annotations:
+          summary: "High player count on {{ $labels.server }}"
+          description: "{{ $value }} players online (max recommended: 30)"
+
+  - name: system_alerts
+    rules:
+      # System RAM usage over 90%
+      - alert: HighSystemMemory
+        expr: (1 - (node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes)) > 0.90
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High system memory usage"
+          description: "System RAM at {{ $value | humanizePercentage }}"
+
+      # Disk usage over 85%
+      - alert: HighDiskUsage
+        expr: (1 - (node_filesystem_avail_bytes{mountpoint="/"} / node_filesystem_size_bytes{mountpoint="/"})) > 0.85
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High disk usage"
+          description: "Disk at {{ $value | humanizePercentage }} - ATM10 worlds grow fast"

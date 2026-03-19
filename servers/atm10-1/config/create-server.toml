@@ -1,0 +1,15 @@
+# Create Mod - Server Configuration
+# Tuned for multi-player ATM10 to reduce TPS impact
+
+[infrastructure]
+    # Slow down idle contraption ticking (default 20, doubled to reduce CPU)
+    idleTickRate = 40
+
+[schematics]
+    # Max schematic upload size in KB (default 256)
+    # Keep low to prevent massive builds spiking TPS
+    maxTotalSchematicSize = 512
+
+[server]
+    # Disable server-side animations to save CPU
+    serverAnimations = false

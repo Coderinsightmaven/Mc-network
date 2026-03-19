@@ -1,0 +1,25 @@
+[Unit]
+Description=Velocity Proxy
+After=network.target
+Before=mc-atm10-1.service mc-atm10-2.service mc-create-1.service mc-lobby.service
+
+[Service]
+Type=simple
+User=mc
+Group=mc
+WorkingDirectory=/home/mc/Mc-network/proxy/velocity
+ExecStart=/home/mc/Mc-network/proxy/velocity/start.sh
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=30
+
+LimitNOFILE=65536
+MemoryMax=2G
+
+ProtectSystem=strict
+ReadWritePaths=/home/mc/Mc-network/proxy/velocity
+PrivateTmp=true
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

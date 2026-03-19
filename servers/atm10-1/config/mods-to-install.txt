@@ -1,0 +1,79 @@
+# Required Additional Mods for ATM10 Network
+# These are NOT included in the default ATM10 modpack and must be added manually.
+# All confirmed compatible with NeoForge 1.21.x as of March 2026.
+
+# === Performance Mods (Server-side) ===
+# Spark - CPU/memory profiler, GC monitoring, TPS analysis
+# https://modrinth.com/mod/spark
+spark
+
+# Lithium - Optimizes game logic (physics, mob AI, block ticking)
+# ~30-50% faster game logic processing
+# https://modrinth.com/mod/lithium
+lithium
+
+# C2ME - Parallelizes chunk generation across CPU cores
+# https://modrinth.com/mod/c2me-neoforge
+c2me
+
+# ServerCore - Async chunk I/O, dynamic view distance, smart mob caps
+# https://modrinth.com/mod/servercore
+servercore
+
+# Krypton - Networking/packet optimization (up to 40% CPU reduction)
+# https://modrinth.com/mod/krypton
+krypton
+
+# Alternate Current - Rewrites redstone engine (up to 95% more efficient)
+# https://modrinth.com/mod/alternate-current
+alternate-current
+
+# Chunky - Chunk pre-generation tool
+# https://modrinth.com/mod/chunky
+chunky
+
+# Noisium - Worldgen optimization (complements C2ME)
+# https://modrinth.com/mod/noisium
+noisium
+
+# === Economy ===
+# Money & Sign Shops - Virtual currency + sign-based player shops
+# Works with all modded storage blocks (itemhandler capability)
+# https://modrinth.com/mod/money-sign-shops
+money-sign-shops
+
+# === Proxy Support ===
+# Proxy Compatible Forge (PCF) - Velocity modern forwarding for NeoForge
+# Required for Velocity proxy to work with NeoForge backends
+# https://modrinth.com/mod/proxy-compatible-forge
+proxy-compatible-forge
+
+# === Permissions ===
+# LuckPerms - Network-wide permission management with MySQL sync
+# https://modrinth.com/mod/luckperms
+luckperms
+
+# === Monitoring ===
+# minecraft-prometheus-exporter - Exports metrics for Grafana dashboards
+# https://github.com/cpburnz/minecraft-prometheus-exporter
+minecraft-prometheus-exporter
+
+# === Discord Integration ===
+# Discord Integration - Bidirectional chat sync, join/leave events
+# https://modrinth.com/plugin/dcintegration
+discord-integration
+
+# === Admin Tools ===
+# WorldEdit - Admin building tool (restrict to ops via LuckPerms)
+# https://modrinth.com/plugin/worldedit
+worldedit
+
+# === Backup ===
+# Advanced Backups - Differential/incremental backups for large worlds
+# https://modrinth.com/mod/advanced-backups
+advanced-backups
+
+# === Auto Restart ===
+# Auto Restart - Scheduled restarts, crash recovery, TPS-based restarts
+# https://modrinth.com/mod/auto-restart
+auto-restart

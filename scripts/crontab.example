@@ -1,0 +1,12 @@
+# ATM10 Network - Crontab Configuration
+# Install with: crontab -u mc crontab.example
+
+# Differential backups every 4 hours
+0 */4 * * * /home/mc/Mc-network/scripts/backup.sh >> /var/log/mc-backup.log 2>&1
+
+# Scheduled restart at 6 AM daily (low traffic)
+0 6 * * * /home/mc/Mc-network/scripts/restart-all.sh >> /var/log/mc-restart.log 2>&1
+
+# Weekly Mining Dimension reset (Sundays at 5 AM)
+# Stops server, deletes mining dim, restarts
+0 5 * * 0 /home/mc/Mc-network/scripts/reset-mining-dim.sh >> /var/log/mc-mining-reset.log 2>&1
